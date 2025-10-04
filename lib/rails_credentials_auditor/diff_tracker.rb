@@ -13,6 +13,8 @@ module RailsCredentialsAuditor
       all_keys.each do |key_path|
         old_value = get_nested_value(old_data, key_path)
         new_value = get_nested_value(new_data, key_path)
+
+        next if old_value == new_value
   
         if old_value.nil? && !new_value.nil?
           changes << {
